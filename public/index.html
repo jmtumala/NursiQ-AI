@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NursiQ AI | Nursing Study Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <div class="brand-mark">
+                <span>+</span>
+            </div>
+
+            <div class="brand-text">
+                <div class="brand-name">
+                    NursiQ<span>AI</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Nursing Study Companion
+                </div>
+            </div>
+        </a>
+
+        <div class="ai-status">
+            <span class="status-indicator"></span>
+            <span>AI Assistant Online</span>
+        </div>
+
+    </header>
+
+
+    <main id="setupScreen">
+
+        <section class="hero">
+
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+
+            <div class="hero-inner">
+
+                <div class="hero-badge">
+                    <span class="sparkle">✦</span>
+                    Powered by Gemini AI
+                </div>
+
+                <h1>
+                    Study with purpose.<br>
+                    <em>Practice with confidence.</em>
+                </h1>
+
+                <p>
+                    Turn your nursing notes into personalized,
+                    interactive quizzes designed to help you
+                    understand concepts, strengthen weak areas,
+                    and prepare with confidence.
+                </p>
+
+                <div class="hero-features">
+                    <div>
+                        <span>✦</span>
+                        Personalized quizzes
+                    </div>
+
+                    <div>
+                        <span>✦</span>
+                        Nursing-focused
+                    </div>
+
+                    <div>
+                        <span>✦</span>
+                        Instant feedback
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="workspace">
+
+            <div class="section-introduction">
+
+                <div class="section-number">
+                    01
+                </div>
+
+                <div>
+                    <span class="eyebrow">
+                        STUDY MATERIAL
+                    </span>
+
+                    <h2>
+                        Start with your notes
+                    </h2>
+
+                    <p>
+                        Upload your reviewers, lecture materials,
+                        or paste your notes below.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div
+                class="upload-card"
+                id="uploadCard"
+            >
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    multiple
+                    accept=".pdf,.txt,.doc,.docx,.jpg,.jpeg,.png"
+                    hidden
+                >
+
+                <div class="upload-visual">
+
+                    <div class="upload-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                        >
+                            <path
+                                d="M12 16V4"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M7 9l5-5 5 5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                            <path
+                                d="M5 20h14"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+
+                </div>
+
+                <div class="upload-content">
+
+                    <h3>
+                        Upload your study materials
+                    </h3>
+
+                    <p>
+                        Drag and drop your files here, or
+                        browse from your device.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="browse-button"
+                        id="browseBtn"
+                    >
+                        Choose Files
+                    </button>
+
+                    <div class="supported-files">
+                        PDF &nbsp;·&nbsp; DOC &nbsp;·&nbsp; DOCX
+                        &nbsp;·&nbsp; TXT &nbsp;·&nbsp; JPG &nbsp;·&nbsp; PNG
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="selected-files hidden"
+                id="selectedFiles"
+            >
+
+                <div class="selected-files-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            UPLOADED MATERIAL
+                        </span>
+
+                        <h3>
+                            Your selected files
+                        </h3>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="clearFiles"
+                    >
+                        Clear all
+                    </button>
+
+                </div>
+
+                <div id="fileList"></div>
+
+            </div>
+
+
+            <div class="or-divider">
+                <span>OR</span>
+            </div>
+
+
+            <div class="notes-card">
+
+                <div class="notes-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            QUICK INPUT
+                        </span>
+
+                        <h3>
+                            Paste your notes
+                        </h3>
+                    </div>
+
+                    <span
+                        id="characterCount"
+                        class="character-count"
+                    >
+                        0 / 30,000
+                    </span>
+
+                </div>
+
+                <textarea
+                    id="notesInput"
+                    maxlength="30000"
+                    placeholder="Paste your nursing notes, lecture content, reviewer, or important concepts here..."
+                ></textarea>
+
+                <div class="notes-footer">
+                    Your notes are used only to generate your quiz.
+                </div>
+
+            </div>
+
+
+            <section class="quiz-configuration">
+
+                <div class="section-introduction">
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+                    <div>
+                        <span class="eyebrow">
+                            QUIZ SETTINGS
+                        </span>
+
+                        <h2>
+                            Make it your own
+                        </h2>
+
+                        <p>
+                            Customize how NursiQ AI will test your knowledge.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="configuration-grid">
+
+                    <div class="configuration-card">
+
+                        <div class="configuration-title">
+                            <span>Number of questions</span>
+                        </div>
+
+                        <div class="question-count-options">
+
+    <button
+        type="button"
+        class="number-option active"
+        data-value="5"
+    >
+        5
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="10"
+    >
+        10
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="20"
+    >
+        20
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="30"
+    >
+        30
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="40"
+    >
+        40
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="50"
+    >
+        50
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="75"
+    >
+        75
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="100"
+    >
+        100
+    </button>
+
+    <button
+        type="button"
+        class="number-option"
+        data-value="120"
+    >
+        120
+    </button>
+
+</div>
+
+                    </div>
+
+
+                    <div class="configuration-card">
+
+                        <div class="configuration-title">
+                            <span>Difficulty</span>
+                        </div>
+
+                        <select id="difficulty">
+
+                            <option value="Easy">
+                                Easy
+                            </option>
+
+                            <option
+                                value="Moderate"
+                                selected
+                            >
+                                Moderate
+                            </option>
+
+                            <option value="Hard">
+                                Hard
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="configuration-card">
+
+                    <div class="configuration-heading">
+
+                        <div>
+                            <span class="configuration-title">
+                                Question types
+                            </span>
+
+                            <p>
+                                Select one or more types.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="choice-grid">
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Multiple Choice"
+                                checked
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Multiple Choice</strong>
+                                <small>Choose the best answer</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Identification"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Identification</strong>
+                                <small>Recall important terms</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="True or False"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>True or False</strong>
+                                <small>Check your understanding</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Enumeration"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Enumeration</strong>
+                                <small>Recall multiple concepts</small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="configuration-card nursing-card">
+
+                    <div class="configuration-heading nursing-heading">
+
+                        <div>
+
+                            <span class="configuration-title">
+                                Nursing question style
+                            </span>
+
+                            <p>
+                                Choose how you want to practice.
+                            </p>
+
+                        </div>
+
+                        <span class="nursing-label">
+                            NURSING
+                        </span>
+
+                    </div>
+
+
+                    <div class="choice-grid nursing-grid">
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Knowledge Recall"
+                                checked
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Knowledge Recall</strong>
+                                <small>Strengthen core concepts</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Clinical Scenario"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Clinical Scenario</strong>
+                                <small>Apply knowledge to cases</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Patient Assessment"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Patient Assessment</strong>
+                                <small>Practice assessment skills</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-item">
+
+                            <input
+                                type="checkbox"
+                                value="Priority Nursing Action"
+                            >
+
+                            <span class="choice-box"></span>
+
+                            <span class="choice-text">
+                                <strong>Priority Nursing Action</strong>
+                                <small>Practice clinical priorities</small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="generate-button"
+                    id="generateBtn"
+                >
+
+                    <span class="generate-icon">
+                        ✦
+                    </span>
+
+                    <span>
+                        Generate My Quiz
+                    </span>
+
+                    <span class="generate-arrow">
+                        →
+                    </span>
+
+                </button>
+
+                <p class="disclaimer">
+                    NursiQ AI is an educational study tool.
+                    Always verify clinical information with your
+                    instructors and trusted nursing resources.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <section
+        class="quiz-screen hidden"
+        id="quizScreen"
+    >
+
+        <div class="quiz-container">
+
+            <div class="quiz-topbar">
+
+                <button
+                    type="button"
+                    class="back-button"
+                    id="backToSetup"
+                >
+                    ← Back to setup
+                </button>
+
+                <div class="quiz-progress-wrapper">
+
+                    <span
+                        class="quiz-progress-text"
+                        id="questionProgress"
+                    >
+                        Question 1 of 5
+                    </span>
+
+                    <div class="quiz-progress-track">
+
+                        <div
+                            class="quiz-progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-heading">
+
+                <span class="eyebrow">
+                    YOUR PERSONALIZED QUIZ
+                </span>
+
+                <h2 id="quizTitle">
+                    Nursing Practice Quiz
+                </h2>
+
+                <p id="quizDescription">
+                    Test your understanding of your study material.
+                </p>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <div class="question-card-top">
+
+                    <span
+                        class="question-type-badge"
+                        id="questionType"
+                    >
+                        Multiple Choice
+                    </span>
+
+                    <span
+                        class="question-number"
+                        id="questionNumber"
+                    >
+                        1 / 5
+                    </span>
+
+                </div>
+
+
+                <h3 id="questionText">
+                    Question goes here.
+                </h3>
+
+
+                <div id="answerArea"></div>
+
+            </div>
+
+
+            <div class="quiz-navigation">
+
+                <button
+                    type="button"
+                    class="quiz-navigation-button previous"
+                    id="previousQuestion"
+                    disabled
+                >
+                    ← Previous
+                </button>
+
+                <button
+                    type="button"
+                    class="quiz-navigation-button next"
+                    id="nextQuestion"
+                >
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div
+        class="toast hidden"
+        id="toast"
+    >
+        <span id="toastMessage"></span>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
